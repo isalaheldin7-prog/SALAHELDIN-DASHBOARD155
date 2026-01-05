@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Journal Pro | دفتر التداول الاحترافي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====== RESET & BASE ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --sidebar-width: 250px;
+            --header-height: 70px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #60a5fa;
+            --secondary: #a78bfa;
+            --success: #34d399;
+            --danger: #f87171;
+            --dark: #0f172a;
+            --light: #1e293b;
+            --gray: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        /* ====== LAYOUT ====== */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ====== SIDEBAR ====== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-right: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-right-color: var(--primary);
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ====== MAIN CONTENT ====== */
+        .main-content {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            transition: margin 0.3s ease;
+        }
+
+        /* ====== HEADER ====== */
+        .top-header {
+            height: var(--header-height);
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        [data-theme="dark"] .top-header {
+            background: var(--dark);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        [data-theme="dark"] .header-title h1 {
+            color: white;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* ====== BUTTONS ====== */
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 5px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* ====== DASHBOARD ====== */
+        .dashboard {
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        [data-theme="dark"] .stat-card {
+            background: var(--dark);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.primary { background: var(--primary); }
+        .stat-icon.success { background: var(--success); }
+        .stat-icon.danger { background: var(--danger); }
+        .stat-icon.warning { background: var(--warning); }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        [data-theme="dark"] .stat-value {
+            color: white;
+        }
+
+        /* ====== TRADE FORM ====== */
+        .trade-form-container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        [data-theme="dark"] .form-group label {
+            color: var(--gray);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+            color: var(--dark);
+        }
+
+        [data-theme="dark"] .form-group input,
+        [data-theme="dark"] .form-group select,
+        [data-theme="dark"] .form-group textarea {
+            background: #2d3748;
+            color: white;
+            border-color: var(--border);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* ====== TRADE TABLE ====== */
+        .table-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin: 30px;
+        }
+
+        [data-theme="dark"] .table-container {
+            background: var(--dark);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--dark);
+        }
+
+        [data-theme="dark"] .data-table td {
+            color: var(--gray);
+        }
+
+        .data-table tr:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .profit { color: var(--success); font-weight: 600; }
+        .loss { color: var(--danger); font-weight: 600; }
+        .be { color: var(--warning); font-weight: 600; }
+
+        /* ====== UTILITY ====== */
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-warning { color: var(--warning); }
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .p-20 { padding: 20px; }
+        .d-none { display: none !important; }
+        .d-flex { display: flex; }
+        .align-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-10 { gap: 10px; }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-right: 0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-header {
+                padding: 0 15px;
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+            .header-left {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            .header-actions {
+                margin-top: 15px;
+            }
+            .dashboard,
+            .trade-form-container {
+                padding: 15px;
+            }
+            .table-container {
+                margin: 15px;
+            }
+        }
+
+        /* ====== MODALS ====== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: var(--dark);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Trading Journal Pro</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#dashboard" class="active" onclick="showPage('dashboard')">
+                    <i class="fas fa-home"></i><span>لوحة التحكم</span>
+                </a></li>
+                <li><a href="#add-trade" onclick="showPage('add-trade')">
+                    <i class="fas fa-plus-circle"></i><span>إضافة صفقة</span>
+                </a></li>
+                <li><a href="#history" onclick="showPage('history')">
+                    <i class="fas fa-history"></i><span>سجل الصفقات</span>
+                </a></li>
+                <li><a href="#calendar" onclick="showPage('calendar')">
+                    <i class="fas fa-calendar-alt"></i><span>تقويم التداول</span>
+                </a></li>
+                <li><a href="#charts" onclick="showPage('charts')">
+                    <i class="fas fa-chart-bar"></i><span>الرسوم البيانية</span>
+                </a></li>
+                <li><a href="#news" onclick="showPage('news')">
+                    <i class="fas fa-newspaper"></i><span>الأخبار الاقتصادية</span>
+                </a></li>
+                <li><a href="#settings" onclick="showPage('settings')">
+                    <i class="fas fa-cog"></i><span>الإعدادات</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="btn btn-secondary" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="header-title">
+                        <h1 id="pageTitle">لوحة التحكم</h1>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="showPage('add-trade')">
+                        <i class="fas fa-plus"></i> صفقة جديدة
+                    </button>
+                    <button class="btn btn-secondary" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Pages -->
+            <main id="pageContent">
+                <!-- Dashboard -->
+                <div class="dashboard page" id="dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>رأس المال</h3>
+                                <div class="stat-value" id="capital">$10,000</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>الرصيد الحالي</h3>
+                                <div class="stat-value" id="balance">$10,500</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>الحد اليومي المتبقي</h3>
+                                <div class="stat-value" id="dailyDD">$450</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon danger">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>الحد الأقصى المتبقي</h3>
+                                <div class="stat-value" id="maxDD">$1,800</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container mt-20">
+                        <h3 class="p-20">آخر الصفقات</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>الزوج</th>
+                                    <th>النوع</th>
+                                    <th>الدخول</th>
+                                    <th>الخروج</th>
+                                    <th>P/L</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTrades">
+                                <!-- سيتم ملؤه بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Trade -->
+                <div class="trade-form-container page d-none" id="add-trade">
+                    <h2 class="mb-20"><i class="fas fa-plus-circle"></i> إضافة صفقة جديدة</h2>
+                    <form id="tradeForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="tradeDate"><i class="fas fa-calendar"></i> التاريخ والوقت</label>
+                                <input type="datetime-local" id="tradeDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="symbol"><i class="fas fa-money-bill-wave"></i> الزوج/السهم</label>
+                                <select id="symbol" required>
+                                    <option value="">اختر الزوج</option>
+                                    <option value="EURUSD">EUR/USD</option>
+                                    <option value="GBPUSD">GBP/USD</option>
+                                    <option value="USDJPY">USD/JPY</option>
+                                    <option value="XAUUSD">XAU/USD</option>
+                                    <option value="US30">US30</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tradeType"><i class="fas fa-exchange-alt"></i> نوع الصفقة</label>
+                                <select id="tradeType" required>
+                                    <option value="">اختر النوع</option>
+                                    <option value="buy">شراء (Buy)</option>
+                                    <option value="sell">بيع (Sell)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lotSize"><i class="fas fa-weight"></i> حجم اللوت</label>
+                                <input type="number" id="lotSize" step="0.01" min="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="entryPrice"><i class="fas fa-sign-in-alt"></i> سعر الدخول</label>
+                                <input type="number" id="entryPrice" step="0.00001" required oninput="calculateAuto()">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="stopLoss"><i class="fas fa-shield-alt"></i> وقف الخسارة</label>
+                                <input type="number" id="stopLoss" step="0.00001" required oninput="calculateAuto()">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exitPrice"><i class="fas fa-sign-out-alt"></i> سعر الخروج</label>
+                                <input type="number" id="exitPrice" step="0.00001" required oninput="calculateAuto()">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="takeProfit"><i class="fas fa-trophy"></i> جني الأرباح</label>
+                                <input type="number" id="takeProfit" step="0.00001">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="useManualPL">
+                                    <input type="checkbox" id="useManualPL" onchange="toggleManualPL()">
+                                    <i class="fas fa-edit"></i> استخدام P/L يدوي
+                                </label>
+                                <input type="number" id="manualPL" step="0.01" disabled placeholder="القيمة اليدوية">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="strategy"><i class="fas fa-chess-board"></i> الاستراتيجية</label>
+                                <select id="strategy">
+                                    <option value="">اختر الاستراتيجية</option>
+                                    <option value="price_action">Price Action</option>
+                                    <option value="supply_demand">Supply & Demand</option>
+                                    <option value="breakout">Breakout</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="session"><i class="fas fa-clock"></i> جلسة التداول</label>
+                                <select id="session">
+                                    <option value="asia">آسيا</option>
+                                    <option value="london">لندن</option>
+                                    <option value="ny">نيويورك</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="duration"><i class="fas fa-hourglass"></i> مدة الصفقة</label>
+                                <input type="text" id="duration" placeholder="مثال: 2 ساعة">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mood"><i class="fas fa-smile"></i> الحالة المزاجية</label>
+                                <select id="mood">
+                                    <option value="">اختر الحالة</option>
+                                    <option value="confident">واثق</option>
+                                    <option value="neutral">محايد</option>
+                                    <option value="hesitant">متردد</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="planCommitment"><i class="fas fa-check-circle"></i> الالتزام بالخطة</label>
+                                <select id="planCommitment">
+                                    <option value="yes">نعم</option>
+                                    <option value="no">لا</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="commissions"><i class="fas fa-percentage"></i> العمولات/المقايضة</label>
+                                <input type="number" id="commissions" step="0.01" value="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tradeLink"><i class="fas fa-link"></i> رابط الصفقة</label>
+                                <input type="url" id="tradeLink" placeholder="https://">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="notes"><i class="fas fa-sticky-note"></i> الملاحظات</label>
+                                <textarea id="notes" rows="4" placeholder="ملاحظات حول الصفقة..."></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <div class="d-flex justify-between align-center" style="background: #f1f5f9; padding: 15px; border-radius: var(--radius);">
+                                    <div>
+                                        <h4>الحسابات التلقائية:</h4>
+                                        <div>P/L التلقائي: <span id="autoPL" class="text-success">$0.00</span></div>
+                                        <div>نسبة المخاطرة/العائد: <span id="autoRR">0.00</span></div>
+                                    </div>
+                                    <div>
+                                        <div>الحالة: <span id="closeStatus">-</span></div>
+                                        <div>P/L النهائي: <span id="finalPL" class="text-success">$0.00</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-10 mt-20">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> حفظ الصفقة
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                <i class="fas fa-redo"></i> مسح الحقول
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Trade History -->
+                <div class="page d-none" id="history">
+                    <div class="p-20">
+                        <div class="d-flex justify-between align-center mb-20">
+                            <h2><i class="fas fa-history"></i> سجل الصفقات</h2>
+                            <div class="d-flex gap-10">
+                                <button class="btn btn-success" onclick="exportToCSV()">
+                                    <i class="fas fa-file-export"></i> تصدير CSV
+                                </button>
+                                <button class="btn btn-secondary" onclick="clearAllTrades()">
+                                    <i class="fas fa-trash"></i> حذف الكل
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>الزوج</th>
+                                        <th>النوع</th>
+                                        <th>الدخول</th>
+                                        <th>الخروج</th>
+                                        <th>SL</th>
+                                        <th>TP</th>
+                                        <th>P/L</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tradeTableBody">
+                                    <!-- سيتم ملؤه بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar -->
+                <div class="page d-none" id="calendar">
+                    <div class="dashboard">
+                        <h2 class="mb-20"><i class="fas fa-calendar-alt"></i> تقويم التداول</h2>
+                        <div id="calendarView" class="p-20 text-center">
+                            <h3>سيتم تطوير هذه الصفحة قريبًا</h3>
+                            <p class="mt-20">تقويم تفاعلي لعرض الصفقات حسب التاريخ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="page d-none" id="charts">
+                    <div class="dashboard">
+                        <h2 class="mb-20"><i class="fas fa-chart-bar"></i> الرسوم البيانية</h2>
+                        <div id="chartsView" class="p-20 text-center">
+                            <h3>سيتم تطوير هذه الصفحة قريبًا</h3>
+                            <p class="mt-20">رسوم بيانية تفاعلية لتحليل الأداء</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News -->
+                <div class="page d-none" id="news">
+                    <div class="dashboard">
+                        <h2 class="mb-20"><i class="fas fa-newspaper"></i> الأخبار الاقتصادية</h2>
+                        <div id="newsView" class="p-20 text-center">
+                            <h3>سيتم تطوير هذه الصفحة قريبًا</h3>
+                            <p class="mt-20">أخبار اقتصادية مباشرة من مصادر موثوقة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="page d-none" id="settings">
+                    <div class="dashboard">
+                        <h2 class="mb-20"><i class="fas fa-cog"></i> الإعدادات</h2>
+                        
+                        <div class="settings-container">
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3><i class="fas fa-wallet"></i> إدارة الحساب</h3>
+                                    <div class="form-group mt-20">
+                                        <label for="settingCapital">رأس المال ($)</label>
+                                        <input type="number" id="settingCapital" value="10000" step="100">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settingDailyDD">الحد اليومي ($)</label>
+                                        <input type="number" id="settingDailyDD" value="500" step="50">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settingMaxDD">الحد الأقصى ($)</label>
+                                        <input type="number" id="settingMaxDD" value="2000" step="100">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settingTarget">الهدف الشهري ($)</label>
+                                        <input type="number" id="settingTarget" value="1000" step="100">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card mt-20">
+                                <div class="stat-info">
+                                    <h3><i class="fas fa-palette"></i> تخصيص الواجهة</h3>
+                                    <div class="form-group mt-20">
+                                        <label>
+                                            <input type="checkbox" id="settingDarkMode" onchange="toggleTheme()">
+                                            <i class="fas fa-moon"></i> الوضع الليلي
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settingTimeFormat"><i class="fas fa-clock"></i> تنسيق الوقت</label>
+                                        <select id="settingTimeFormat">
+                                            <option value="24h">24 ساعة</option>
+                                            <option value="12h">12 ساعة</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-10 mt-30">
+                                <button class="btn btn-primary" onclick="saveSettings()">
+                                    <i class="fas fa-save"></i> حفظ الإعدادات
+                                </button>
+                                <button class="btn btn-secondary" onclick="resetSettings()">
+                                    <i class="fas fa-undo"></i> إعادة تعيين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-trash text-danger"></i> تأكيد الحذف</h3>
+                <button class="btn btn-secondary btn-sm" onclick="closeModal('deleteModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>هل أنت متأكد من حذف هذه الصفقة؟ هذا الإجراء لا يمكن التراجع عنه.</p>
+                <div class="d-flex gap-10 mt-20">
+                    <button class="btn btn-danger" onclick="confirmDelete()">
+                        <i class="fas fa-trash"></i> نعم، احذف
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('deleteModal')">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear All Modal -->
+    <div class="modal" id="clearAllModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle text-danger"></i> تحذير</h3>
+                <button class="btn btn-secondary btn-sm" onclick="closeModal('clearAllModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>هل أنت متأكد من حذف جميع الصفقات؟ هذا الإجراء سيحذف كل البيانات ولا يمكن التراجع عنه.</p>
+                <div class="d-flex gap-10 mt-20">
+                    <button class="btn btn-danger" onclick="confirmClearAll()">
+                        <i class="fas fa-trash"></i> نعم، احذف الكل
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('clearAllModal')">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== متغيرات عامة ======
+        let trades = JSON.parse(localStorage.getItem('trades')) || [];
+        let settings = JSON.parse(localStorage.getItem('settings')) || {
+            capital: 10000,
+            dailyDrawdown: 500,
+            maxDrawdown: 2000,
+            target: 1000,
+            theme: 'light',
+            timeFormat: '24h'
+        };
+        let tradeToDelete = null;
+
+        // ====== تهيئة التطبيق ======
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل الإعدادات
+            loadSettings();
+            
+            // تحميل الصفقات
+            loadTrades();
+            
+            // تحديث لوحة التحكم
+            updateDashboard();
+            
+            // إعداد عناصر التحكم
+            setupEventListeners();
+            
+            // تعيين التاريخ الحالي
+            const now = new Date();
+            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+            document.getElementById('tradeDate').value = localDateTime;
+        });
+
+        // ====== إدارة الصفحات ======
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('d-none');
+            });
+            
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.remove('d-none');
+            
+            // تحديث عنوان الصفحة
+            const titles = {
+                'dashboard': 'لوحة التحكم',
+                'add-trade': 'إضافة صفقة جديدة',
+                'history': 'سجل الصفقات',
+                'calendar': 'تقويم التداول',
+                'charts': 'الرسوم البيانية',
+                'news': 'الأخبار الاقتصادية',
+                'settings': 'الإعدادات'
+            };
+            document.getElementById('pageTitle').textContent = titles[pageId] || 'لوحة التحكم';
+            
+            // تحديث القائمة الجانبية
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${pageId}`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // إغلاق القائمة على الجوال
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+            
+            // إذا كانت صفحة السجل، قم بتحميل الجدول
+            if (pageId === 'history') {
+                loadTradeTable();
+            }
+            
+            // إذا كانت صفحة الإعدادات، قم بتحميل القيم
+            if (pageId === 'settings') {
+                loadSettingsForm();
+            }
+        }
+
+        // ====== إدارة القائمة الجانبية ======
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.remove('active');
+        });
+
+        // ====== إدارة الثيم ======
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', newTheme);
+            settings.theme = newTheme;
+            saveSettings();
+            updateThemeIcon();
+        });
+
+        function updateThemeIcon() {
+            const icon = document.querySelector('#themeToggle i');
+            if (document.body.getAttribute('data-theme') === 'dark') {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        function toggleTheme() {
+            const isDarkMode = document.getElementById('settingDarkMode').checked;
+            const newTheme = isDarkMode ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', newTheme);
+            settings.theme = newTheme;
+            saveSettings();
+            updateThemeIcon();
+        }
+
+        // ====== حسابات الصفقات ======
+        function calculateAuto() {
+            const entry = parseFloat(document.getElementById('entryPrice').value) || 0;
+            const exit = parseFloat(document.getElementById('exitPrice').value) || 0;
+            const stopLoss = parseFloat(document.getElementById('stopLoss').value) || 0;
+            const lotSize = parseFloat(document.getElementById('lotSize').value) || 0;
+            const tradeType = document.getElementById('tradeType').value;
+            
+            if (!entry || !exit || !stopLoss || !lotSize || !tradeType) return;
+            
+            // حساب P/L
+            let pl = 0;
+            if (tradeType === 'buy') {
+                pl = (exit - entry) * lotSize * 10; // افتراض أن كل بيب = $10 لكل لوت
+            } else {
+                pl = (entry - exit) * lotSize * 10;
+            }
+            
+            // حساب Risk/Reward
+            let rr = 0;
+            if (tradeType === 'buy' && entry > stopLoss) {
+                rr = (exit - entry) / (entry - stopLoss);
+            } else if (tradeType === 'sell' && stopLoss > entry) {
+                rr = (entry - exit) / (stopLoss - entry);
+            }
+            
+            // تحديث الواجهة
+            document.getElementById('autoPL').textContent = `$${pl.toFixed(2)}`;
+            document.getElementById('autoRR').textContent = rr.toFixed(2);
+            
+            // تحديد الحالة
+            let status = '-';
+            let statusClass = '';
+            if (pl > 0) {
+                status = 'TP';
+                statusClass = 'text-success';
+            } else if (pl < 0) {
+                status = 'SL';
+                statusClass = 'text-danger';
+            } else {
+                status = 'BE';
+                statusClass = 'text-warning';
+            }
+            
+            document.getElementById('closeStatus').textContent = status;
+            document.getElementById('closeStatus').className = statusClass;
+            
+            // P/L النهائي (يدوي له الأولوية)
+            const useManualPL = document.getElementById('useManualPL').checked;
+            const manualPL = parseFloat(document.getElementById('manualPL').value) || 0;
+            const finalPL = useManualPL ? manualPL : pl;
+            
+            document.getElementById('finalPL').textContent = `$${finalPL.toFixed(2)}`;
+            document.getElementById('finalPL').className = finalPL > 0 ? 'text-success' : finalPL < 0 ? 'text-danger' : 'text-warning';
+        }
+
+        function toggleManualPL() {
+            const useManualPL = document.getElementById('useManualPL').checked;
+            document.getElementById('manualPL').disabled = !useManualPL;
+            if (useManualPL) {
+                document.getElementById('manualPL').focus();
+            }
+            calculateAuto();
+        }
+
+        // ====== إدارة الصفقات ======
+        document.getElementById('tradeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveTrade();
+        });
+
+        function saveTrade() {
+            // جمع البيانات من النموذج
+            const trade = {
+                id: Date.now().toString(),
+                date: document.getElementById('tradeDate').value,
+                symbol: document.getElementById('symbol').value,
+                tradeType: document.getElementById('tradeType').value,
+                lotSize: parseFloat(document.getElementById('lotSize').value),
+                entryPrice: parseFloat(document.getElementById('entryPrice').value),
+                stopLoss: parseFloat(document.getElementById('stopLoss').value),
+                exitPrice: parseFloat(document.getElementById('exitPrice').value),
+                takeProfit: parseFloat(document.getElementById('takeProfit').value) || null,
+                manualPL: document.getElementById('useManualPL').checked ? parseFloat(document.getElementById('manualPL').value) : null,
+                strategy: document.getElementById('strategy').value,
+                session: document.getElementById('session').value,
+                duration: document.getElementById('duration').value,
+                mood: document.getElementById('mood').value,
+                planCommitment: document.getElementById('planCommitment').value,
+                commissions: parseFloat(document.getElementById('commissions').value) || 0,
+                tradeLink: document.getElementById('tradeLink').value,
+                notes: document.getElementById('notes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            // حساب P/L التلقائي
+            let autoPL = 0;
+            if (trade.tradeType === 'buy') {
+                autoPL = (trade.exitPrice - trade.entryPrice) * trade.lotSize * 10;
+            } else {
+                autoPL = (trade.entryPrice - trade.exitPrice) * trade.lotSize * 10;
+            }
+            
+            trade.autoPL = autoPL;
+            trade.finalPL = trade.manualPL !== null ? trade.manualPL : autoPL;
+            
+            // تحديد حالة الإغلاق
+            if (trade.finalPL > 0) {
+                trade.closeStatus = 'TP';
+            } else if (trade.finalPL < 0) {
+                trade.closeStatus = 'SL';
+            } else {
+                trade.closeStatus = 'BE';
+            }
+            
+            // إضافة الصفقة إلى المصفوفة
+            trades.unshift(trade);
+            
+            // حفظ في localStorage
+            localStorage.setItem('trades', JSON.stringify(trades));
+            
+            // تحديث الواجهة
+            updateDashboard();
+            loadTradeTable();
+            
+            // إعادة تعيين النموذج
+            resetForm();
+            
+            // عرض رسالة نجاح
+            alert('✅ تم حفظ الصفقة بنجاح!');
+            
+            // الرجوع إلى لوحة التحكم
+            showPage('dashboard');
+        }
+
+        function resetForm() {
+            document.getElementById('tradeForm').reset();
+            document.getElementById('manualPL').disabled = true;
+            document.getElementById('tradeDate').value = new Date().toISOString().slice(0, 16);
+            document.getElementById('autoPL').textContent = '$0.00';
+            document.getElementById('autoRR').textContent = '0.00';
+            document.getElementById('closeStatus').textContent = '-';
+            document.getElementById('finalPL').textContent = '$0.00';
+        }
+
+        function loadTradeTable() {
+            const tbody = document.getElementById('tradeTableBody');
+            tbody.innerHTML = '';
+            
+            if (trades.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="text-center p-20">
+                            <i class="fas fa-inbox fa-2x text-gray"></i>
+                            <p class="mt-10">لا توجد صفقات مسجلة بعد</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            trades.forEach(trade => {
+                const row = document.createElement('tr');
+                const plClass = trade.finalPL > 0 ? 'profit' : trade.finalPL < 0 ? 'loss' : 'be';
+                
+                row.innerHTML = `
+                    <td>${formatDate(trade.date)}</td>
+                    <td>${trade.symbol}</td>
+                    <td>${trade.tradeType === 'buy' ? 'شراء' : 'بيع'}</td>
+                    <td>${trade.entryPrice.toFixed(5)}</td>
+                    <td>${trade.exitPrice.toFixed(5)}</td>
+                    <td>${trade.stopLoss.toFixed(5)}</td>
+                    <td>${trade.takeProfit ? trade.takeProfit.toFixed(5) : '-'}</td>
+                    <td class="${plClass}">$${trade.finalPL.toFixed(2)}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTrade('${trade.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function deleteTrade(id) {
+            tradeToDelete = id;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function confirmDelete() {
+            if (tradeToDelete) {
+                trades = trades.filter(trade => trade.id !== tradeToDelete);
+                localStorage.setItem('trades', JSON.stringify(trades));
+                updateDashboard();
+                loadTradeTable();
+                closeModal('deleteModal');
+                tradeToDelete = null;
+                alert('🗑️ تم حذف الصفقة بنجاح');
+            }
+        }
+
+        function clearAllTrades() {
+            document.getElementById('clearAllModal').classList.add('active');
+        }
+
+        function confirmClearAll() {
+            trades = [];
+            localStorage.setItem('trades', JSON.stringify(trades));
+            updateDashboard();
+            loadTradeTable();
+            closeModal('clearAllModal');
+            alert('🗑️ تم حذف جميع الصفقات');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // ====== إدارة الإعدادات ======
+        function loadSettings() {
+            if (settings.theme) {
+                document.body.setAttribute('data-theme', settings.theme);
+                updateThemeIcon();
+            }
+        }
+
+        function loadSettingsForm() {
+            document.getElementById('settingCapital').value = settings.capital || 10000;
+            document.getElementById('settingDailyDD').value = settings.dailyDrawdown || 500;
+            document.getElementById('settingMaxDD').value = settings.maxDrawdown || 2000;
+            document.getElementById('settingTarget').value = settings.target || 1000;
+            document.getElementById('settingDarkMode').checked = settings.theme === 'dark';
+            document.getElementById('settingTimeFormat').value = settings.timeFormat || '24h';
+        }
+
+        function saveSettings() {
+            settings.capital = parseFloat(document.getElementById('settingCapital').value) || 10000;
+            settings.dailyDrawdown = parseFloat(document.getElementById('settingDailyDD').value) || 500;
+            settings.maxDrawdown = parseFloat(document.getElementById('settingMaxDD').value) || 2000;
+            settings.target = parseFloat(document.getElementById('settingTarget').value) || 1000;
+            settings.timeFormat = document.getElementById('settingTimeFormat').value;
+            
+            localStorage.setItem('settings', JSON.stringify(settings));
+            
+            updateDashboard();
+            alert('✅ تم حفظ الإعدادات بنجاح!');
+        }
+
+        function resetSettings() {
+            settings = {
+                capital: 10000,
+                dailyDrawdown: 500,
+                maxDrawdown: 2000,
+                target: 1000,
+                theme: 'light',
+                timeFormat: '24h'
+            };
+            
+            localStorage.setItem('settings', JSON.stringify(settings));
+            
+            loadSettings();
+            loadSettingsForm();
+            updateDashboard();
+            alert('🔄 تمت إعادة تعيين الإعدادات');
+        }
+
+        // ====== تحديث لوحة التحكم ======
+        function updateDashboard() {
+            // تحديث الإحصائيات
+            document.getElementById('capital').textContent = `$${settings.capital.toLocaleString()}`;
+            
+            // حساب الرصيد الحالي
+            let totalPL = 0;
+            trades.forEach(trade => {
+                totalPL += trade.finalPL;
+            });
+            const currentBalance = settings.capital + totalPL;
+            document.getElementById('balance').textContent = `$${currentBalance.toLocaleString()}`;
+            
+            // حساب الحدود المتبقية
+            const today = new Date().toDateString();
+            const todayTrades = trades.filter(trade => {
+                const tradeDate = new Date(trade.date).toDateString();
+                return tradeDate === today;
+            });
+            
+            let todayLoss = 0;
+            todayTrades.forEach(trade => {
+                if (trade.finalPL < 0) {
+                    todayLoss += Math.abs(trade.finalPL);
+                }
+            });
+            
+            const dailyDDRemaining = Math.max(0, settings.dailyDrawdown - todayLoss);
+            document.getElementById('dailyDD').textContent = `$${dailyDDRemaining.toLocaleString()}`;
+            
+            let totalLoss = 0;
+            trades.forEach(trade => {
+                if (trade.finalPL < 0) {
+                    totalLoss += Math.abs(trade.finalPL);
+                }
+            });
+            
+            const maxDDRemaining = Math.max(0, settings.maxDrawdown - totalLoss);
+            document.getElementById('maxDD').textContent = `$${maxDDRemaining.toLocaleString()}`;
+            
+            // تحديث جدول آخر الصفقات
+            updateRecentTrades();
+        }
+
+        function updateRecentTrades() {
+            const tbody = document.getElementById('recentTrades');
+            tbody.innerHTML = '';
+            
+            const recentTrades = trades.slice(0, 5); // آخر 5 صفقات
+            
+            if (recentTrades.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center p-20">
+                            <i class="fas fa-inbox fa-lg text-gray"></i>
+                            <p class="mt-10">لا توجد صفقات مسجلة</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            recentTrades.forEach(trade => {
+                const row = document.createElement('tr');
+                const plClass = trade.finalPL > 0 ? 'profit' : trade.finalPL < 0 ? 'loss' : 'be';
+                
+                row.innerHTML = `
+                    <td>${formatDateShort(trade.date)}</td>
+                    <td>${trade.symbol}</td>
+                    <td>${trade.tradeType === 'buy' ? 'شراء' : 'بيع'}</td>
+                    <td>${trade.entryPrice.toFixed(5)}</td>
+                    <td>${trade.exitPrice.toFixed(5)}</td>
+                    <td class="${plClass}">$${trade.finalPL.toFixed(2)}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ====== أدوات مساعدة ======
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatDateShort(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function exportToCSV() {
+            if (trades.length === 0) {
+                alert('⚠️ لا توجد صفقات لتصديرها');
+                return;
+            }
+            
+            const headers = ['التاريخ', 'الزوج', 'النوع', 'الدخول', 'الخروج', 'SL', 'TP', 'P/L', 'الاستراتيجية', 'الجلسة', 'المدة', 'الحالة', 'الالتزام', 'الملاحظات'];
+            
+            const csvRows = [];
+            csvRows.push(headers.join(','));
+            
+            trades.forEach(trade => {
+                const row = [
+                    formatDate(trade.date),
+                    trade.symbol,
+                    trade.tradeType === 'buy' ? 'شراء' : 'بيع',
+                    trade.entryPrice,
+                    trade.exitPrice,
+                    trade.stopLoss,
+                    trade.takeProfit || '',
+                    trade.finalPL,
+                    trade.strategy || '',
+                    trade.session || '',
+                    trade.duration || '',
+                    trade.mood || '',
+                    trade.planCommitment || '',
+                    `"${trade.notes || ''}"`
+                ];
+                csvRows.push(row.join(','));
+            });
+            
+            const csvString = csvRows.join('\n');
+            const blob = new Blob(['\uFEFF' + csvString], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', `trades_${new Date().toISOString().slice(0,10)}.csv`);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('📥 تم تصدير البيانات بنجاح!');
+        }
+
+        function setupEventListeners() {
+            // إغلاق القائمة عند النقر خارجها
+            document.addEventListener('click', function(e) {
+                const sidebar = document.getElementById('sidebar');
+                const mobileToggle = document.getElementById('mobileMenuToggle');
+                
+                if (window.innerWidth <= 768 && 
+                    !sidebar.contains(e.target) && 
+                    !mobileToggle.contains(e.target) &&
+                    sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                }
+            });
+            
+            // تحديث الحسابات عند تغيير القيم
+            ['entryPrice', 'exitPrice', 'stopLoss', 'lotSize', 'tradeType', 'manualPL'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', calculateAuto);
+                }
+            });
+        }
+
+        // ====== تهيئة أولية ======
+        // إضافة بعض الصفقات المثال
+        if (trades.length === 0) {
+            trades = [
+                {
+                    id: '1',
+                    date: new Date().toISOString(),
+                    symbol: 'EURUSD',
+                    tradeType: 'buy',
+                    lotSize: 0.1,
+                    entryPrice: 1.08500,
+                    stopLoss: 1.08300,
+                    exitPrice: 1.08750,
+                    takeProfit: 1.08800,
+                    autoPL: 25,
+                    finalPL: 25,
+                    closeStatus: 'TP',
+                    strategy: 'price_action',
+                    session: 'london',
+                    duration: '2 ساعة',
+                    mood: 'confident',
+                    planCommitment: 'yes',
+                    commissions: 0,
+                    tradeLink: '',
+                    notes: 'صفقة ناجحة',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '2',
+                    date: new Date(Date.now() - 86400000).toISOString(),
+                    symbol: 'XAUUSD',
+                    tradeType: 'sell',
+                    lotSize: 0.05,
+                    entryPrice: 1950.50,
+                    stopLoss: 1952.00,
+                    exitPrice: 1948.00,
+                    takeProfit: 1945.00,
+                    autoPL: 12.5,
+                    finalPL: 12.5,
+                    closeStatus: 'TP',
+                    strategy: 'supply_demand',
+                    session: 'ny',
+                    duration: '3 ساعات',
+                    mood: 'neutral',
+                    planCommitment: 'yes',
+                    commissions: 0,
+                    tradeLink: '',
+                    notes: '',
+                    createdAt: new Date(Date.now() - 86400000).toISOString()
+                }
+            ];
+            localStorage.setItem('trades', JSON.stringify(trades));
+        }
+    </script>
+</body>
+</html>
